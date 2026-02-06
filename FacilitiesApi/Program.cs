@@ -1,4 +1,3 @@
-
 namespace FacilitiesApi;
 
 public class Program
