@@ -23,6 +23,13 @@ public class Program
         // Configure the HTTP request pipeline.
         if (app.Environment.IsDevelopment())
         {
+            using var scope = app.Services.CreateScope();
+            // A scope it’s a temporary container that gives you a fresh DbContext just for that operation,
+            // then disposes it when you’re done. Runs at Startup
+            // This is not the only way, or even the best way to seed data, its just one way!
+            var db = scope.ServiceProvider.GetRequiredService<AppDbContext>();
+            DataSeeder.Seed(db);
+            
             app.MapOpenApi();
             app.UseSwaggerUI(options =>
             {
