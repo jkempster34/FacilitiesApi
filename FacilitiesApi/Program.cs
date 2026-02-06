@@ -1,4 +1,5 @@
 using FacilitiesApi.Data;
+using FacilitiesApi.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 namespace FacilitiesApi;
@@ -17,6 +18,8 @@ public class Program
 
         builder.Services.AddDbContext<AppDbContext>(options =>
             options.UseSqlite("Data Source=facilities.db"));
+        
+        builder.Services.AddScoped<ILenderRepository, LenderRepository>();
 
         var app = builder.Build();
 
