@@ -7,7 +7,6 @@ public class Facility : BaseModel
     public int Amount { get; set; }
     public int LenderId { get; set; }
     
-    [JsonIgnore]
     public Lender Lender { get; set; } = null!;
     // = null! is null-forgiving.
     // I know this property is non‑nullable,
