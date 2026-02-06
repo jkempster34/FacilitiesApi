@@ -1,5 +1,6 @@
 using FacilitiesApi.Models;
 using FacilitiesApi.Repositories;
+using FacilitiesApi.RequestModels;
 using Microsoft.AspNetCore.Mvc;
 
 namespace FacilitiesApi.Controllers;
@@ -37,9 +38,14 @@ public class LendersController : ControllerBase
     }
     
     [HttpPost]
-    public async Task<IActionResult> AddLender([FromBody] Lender lender)
+    public async Task<IActionResult> AddLender([FromBody] CreateLenderRequest lender)
     {
-        await _repository.AddLender(lender);
+        var dbLender = new Lender
+        {
+            Name = lender.Name
+        };
+        
+        await _repository.AddLender(dbLender);
         
         return Created();
     }
