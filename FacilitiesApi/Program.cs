@@ -18,6 +18,11 @@ public class Program
         if (app.Environment.IsDevelopment())
         {
             app.MapOpenApi();
+            app.UseSwaggerUI(options =>
+            {
+                options.SwaggerEndpoint("/openapi/v1.json", "Facilities API");
+            });
+
         }
 
         app.UseHttpsRedirection();
